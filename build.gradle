@@ -1,9 +1,9 @@
-import cn.taketoday.publishing.BundleFormat
-import cn.taketoday.publishing.PublishingType
+import infra.publishing.BundleFormat
+import infra.publishing.PublishingType
 
 plugins {
   id 'com.gradle.plugin-publish' version '2.2.1'
-  id "cn.taketoday.maven-central-publishing"
+  id "cn.infra-tech.maven-central-publishing"
 }
 
 apply plugin: "java"
@@ -11,7 +11,7 @@ apply plugin: "signing"
 apply plugin: "maven-publish"
 apply plugin: "java-gradle-plugin"
 
-group = 'cn.taketoday'
+group = 'cn.infra-tech'
 description = 'Maven Central Publishing Gradle Plugin'
 
 ext {
@@ -48,15 +48,15 @@ tasks.named('test') {
 
 
 gradlePlugin {
-  website = "https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin"
-  vcsUrl = "https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin"
+  website = "https://github.com/today-tech/maven-central-publishing-gradle-plugin"
+  vcsUrl = "https://github.com/today-tech/maven-central-publishing-gradle-plugin"
   plugins {
     create('mavenCentralPublishingPlugin') {
-      id = "cn.taketoday.maven-central-publishing"
+      id = "cn.infra-tech.maven-central-publishing"
       tags = ['maven-central', 'maven-central-portal', 'publishing', 'snapshots']
       displayName = "Maven Central Publishing Plugin"
       description = "Maven Central Publishing Plugin"
-      implementationClass = "cn.taketoday.publishing.MavenCentralPublishingPlugin"
+      implementationClass = "infra.publishing.MavenCentralPublishingPlugin"
     }
   }
 }
@@ -66,7 +66,11 @@ publishing.publications.withType(MavenPublication).configureEach {
   pom {
     name = 'Maven Central Publishing Gradle Plugin'
     description = project.description
-    url = 'https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin'
+    url = 'https://github.com/today-tech/maven-central-publishing-gradle-plugin'
+    organization {
+      name = 'TODAY Tech'
+      url = 'https://today-tech.cn/'
+    }
     licenses {
       license {
         name = 'Apache License, Version 2.0'
@@ -81,17 +85,17 @@ publishing.publications.withType(MavenPublication).configureEach {
       }
     }
     scm {
-      connection = 'scm:git:https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin.git'
-      developerConnection = 'scm:git:ssh://git@github.com/TAKETODAY/maven-central-publishing-gradle-plugin.git'
-      url = 'https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin'
+      connection = 'scm:git:https://github.com/today-tech/maven-central-publishing-gradle-plugin.git'
+      developerConnection = 'scm:git:ssh://git@github.com/today-tech/maven-central-publishing-gradle-plugin.git'
+      url = 'https://github.com/today-tech/maven-central-publishing-gradle-plugin'
     }
   }
 }
 
 signing {
-  def signingKey = findProperty("signingKey")
-  def signingKeyId = findProperty("signingKeyId")
-  def signingPassword = findProperty("signingPassword")
+  String signingKey = findProperty("signingKey")
+  String signingKeyId = findProperty("signingKeyId")
+  String signingPassword = findProperty("signingPassword")
   useInMemoryPgpKeys(signingKeyId, signingKey, signingPassword)
   sign(publishing.publications)
 }

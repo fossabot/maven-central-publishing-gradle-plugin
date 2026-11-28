@@ -46,7 +46,7 @@ jobs:
   publishing-gradle-plugin:
     name: Publishing Gradle Plugin
     runs-on: ubuntu-latest
-    if: github.repository_owner == 'TAKETODAY'
+    if: github.repository_owner == 'today-tech'
     needs:
       - release-maven-central
     steps:

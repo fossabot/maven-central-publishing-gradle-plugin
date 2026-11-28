@@ -13,9 +13,9 @@ A Gradle plugin for publishing to the Maven Central Publisher API. It supports:
 See [CHANGELOG.md](./CHANGELOG.md) for the full change history.
 
 ![Java17](https://img.shields.io/badge/JDK-17+-success.svg)
-[![Apache License 2.0](https://img.shields.io/github/license/TAKETODAY/maven-central-publishing-gradle-plugin?color=blue)](./LICENSE)
-[![Release](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml/badge.svg)](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml)
-[![CI](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml/badge.svg)](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml)
+[![Apache License 2.0](https://img.shields.io/github/license/today-tech/maven-central-publishing-gradle-plugin?color=blue)](./LICENSE)
+[![Release](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml/badge.svg)](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml)
+[![CI](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml/badge.svg)](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml)
 
 ## Quick Start
 
@@ -25,7 +25,7 @@ The plugin can only be applied to the root project. Replace `<version>` with the
 
 ```groovy
 plugins {
-  id 'cn.taketoday.maven-central-publishing' version '<version>'
+  id 'cn.infra-tech.maven-central-publishing' version '<version>'
 }
 ```
 
@@ -125,8 +125,8 @@ mavenCentral {
 Configure release publishing through the `mavenCentral {}` extension:
 
 ```groovy
-import cn.taketoday.publishing.BundleFormat
-import cn.taketoday.publishing.PublishingType
+import infra.publishing.BundleFormat
+import infra.publishing.PublishingType
 import java.time.Duration
 
 mavenCentral {
@@ -341,7 +341,7 @@ This project was inspired by the publishing workflow and design of
 [SgtSilvio/gradle-maven-central-publishing](https://github.com/SgtSilvio/gradle-maven-central-publishing),
 with additional capabilities for root-project aggregation and direct SNAPSHOT publishing.
 
-Thanks to [JetBrains](https://www.jetbrains.com/?from=https://github.com/TAKETODAY/today-infrastructure)
+Thanks to [JetBrains](https://www.jetbrains.com/?from=https://github.com/today-tech/today-infrastructure)
 for providing free IDE licenses for open-source projects.
 
 ## License

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.taketoday.publishing;
+package infra.publishing;
 
 import org.gradle.api.DefaultTask;
 import org.gradle.api.file.RegularFileProperty;

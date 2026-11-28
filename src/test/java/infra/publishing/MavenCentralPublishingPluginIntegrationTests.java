@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.taketoday.publishing;
+package infra.publishing;
 
 import com.sun.net.httpserver.HttpServer;
 
@@ -33,8 +33,8 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.zip.ZipFile;
 
-import static cn.taketoday.publishing.MavenCentralPublishingPlugin.PUBLISHING_DIRECTORY_NAME;
-import static cn.taketoday.publishing.MavenCentralPublishingPlugin.STAGING_REPOSITORY_DIRECTORY_NAME;
+import static infra.publishing.MavenCentralPublishingPlugin.PUBLISHING_DIRECTORY_NAME;
+import static infra.publishing.MavenCentralPublishingPlugin.STAGING_REPOSITORY_DIRECTORY_NAME;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -54,7 +54,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
             }
             subprojects {
               apply plugin: 'java'
@@ -84,7 +84,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void registersMavenCentralTasksForSubprojectPublications() throws IOException {
     write("settings.gradle", "rootProject.name = 'aggregate'; include 'library'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             project(':library') {
               apply plugin: 'java'
               apply plugin: 'maven-publish'
@@ -112,7 +112,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void registersSnapshotPublicationTasksForSubprojects() throws IOException {
     write("settings.gradle", "rootProject.name = 'snapshot-aggregate'; include 'library'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0-SNAPSHOT'
             project(':library') {
               apply plugin: 'java'
@@ -146,7 +146,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
               id 'java'
             }
             allprojects {
@@ -178,7 +178,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
               id 'java'
             }
             version = '1.0-SNAPSHOT'
@@ -207,7 +207,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void configuresCustomSnapshotRepositoryUrlFromDsl() throws IOException {
     write("settings.gradle", "rootProject.name = 'custom-snapshot-url'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0-SNAPSHOT'
             mavenCentral {
               snapshotRepositoryUrl = uri('https://repository.example.com/snapshots')
@@ -229,7 +229,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void rejectsNonHttpPublisherUrl() throws IOException {
     write("settings.gradle", "rootProject.name = 'invalid-publisher-url'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0'
             mavenCentral {
               publisherUrl = uri('file:///tmp/maven-central')
@@ -251,7 +251,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void rejectsNonHttpSnapshotRepositoryUrl() throws IOException {
     write("settings.gradle", "rootProject.name = 'invalid-snapshot-url'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0-SNAPSHOT'
             mavenCentral {
               snapshotRepositoryUrl = uri('file:///tmp/maven-central-snapshots')
@@ -274,7 +274,7 @@ class MavenCentralPublishingPluginIntegrationTests {
     write("settings.gradle", "rootProject.name = 'snapshot-root'");
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
               id 'java'
               id 'maven-publish'
             }
@@ -306,7 +306,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
             }
             project(':library') {
               apply plugin: 'java'
@@ -348,7 +348,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
             }
             apply plugin: 'java'
             apply plugin: 'maven-publish'
@@ -374,7 +374,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             include 'library'
             """);
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0-SNAPSHOT'
             project(':library') {
               apply plugin: 'java'
@@ -409,7 +409,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void snapshotPublishingSupportsConfigurationCache() throws IOException {
     write("settings.gradle", "rootProject.name = 'snapshot-cache'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing'; id 'java' }
+            plugins { id 'cn.infra-tech.maven-central-publishing'; id 'java' }
             version = '1.0-SNAPSHOT'
             publishing {
               publications { maven(MavenPublication) { from components.java } }
@@ -442,7 +442,7 @@ class MavenCentralPublishingPluginIntegrationTests {
       int port = server.getAddress().getPort();
       write("settings.gradle", "rootProject.name = 'snapshot-publish'");
       write("build.gradle", """
-              plugins { id 'cn.taketoday.maven-central-publishing'; id 'java' }
+              plugins { id 'cn.infra-tech.maven-central-publishing'; id 'java' }
               group = 'example'
               version = '1.0-SNAPSHOT'
               publishing {
@@ -475,7 +475,7 @@ class MavenCentralPublishingPluginIntegrationTests {
   void rejectsUserDefinedSnapshotRepository() throws IOException {
     write("settings.gradle", "rootProject.name = 'reserved-snapshots'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             version = '1.0-SNAPSHOT'
             publishing {
               repositories {
@@ -512,7 +512,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             """);
     write("build.gradle", """
             plugins {
-              id 'cn.taketoday.maven-central-publishing'
+              id 'cn.infra-tech.maven-central-publishing'
               id 'java'
             }
             allprojects {
@@ -566,8 +566,8 @@ class MavenCentralPublishingPluginIntegrationTests {
   void rejectsPluginAppliedToSubproject() throws IOException {
     write("settings.gradle", "include 'library'");
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
-            project(':library') { apply plugin: 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
+            project(':library') { apply plugin: 'cn.infra-tech.maven-central-publishing' }
             """);
     Files.createDirectories(directory.resolve("library"));
 
@@ -577,7 +577,7 @@ class MavenCentralPublishingPluginIntegrationTests {
             .withArguments("help")
             .buildAndFail();
 
-    assertThat(result.getOutput()).contains("Apply 'cn.taketoday.maven-central-publishing' only to the root project");
+    assertThat(result.getOutput()).contains("Apply 'cn.infra-tech.maven-central-publishing' only to the root project");
   }
 
   @Test
@@ -585,7 +585,7 @@ class MavenCentralPublishingPluginIntegrationTests {
     write("settings.gradle", "include 'library'");
     Files.createDirectories(directory.resolve("library"));
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing' }
+            plugins { id 'cn.infra-tech.maven-central-publishing' }
             project(':library') {
               apply plugin: 'maven-publish'
               publishing {
@@ -615,7 +615,7 @@ class MavenCentralPublishingPluginIntegrationTests {
     write("build.gradle", """
             plugins {
               id 'maven-publish'
-              id 'cn.taketoday.maven-central-publishing' apply false
+              id 'cn.infra-tech.maven-central-publishing' apply false
             }
             publishing {
               repositories {
@@ -625,7 +625,7 @@ class MavenCentralPublishingPluginIntegrationTests {
                 }
               }
             }
-            apply plugin: 'cn.taketoday.maven-central-publishing'
+            apply plugin: 'cn.infra-tech.maven-central-publishing'
             """);
 
     BuildResult result = GradleRunner.create()
@@ -643,9 +643,9 @@ class MavenCentralPublishingPluginIntegrationTests {
     Files.createDirectories(directory.resolve("library"));
     for (String format : new String[] { "ZIP", "TAR_GZ" }) {
       write("build.gradle", """
-              plugins { id 'cn.taketoday.maven-central-publishing' }
+              plugins { id 'cn.infra-tech.maven-central-publishing' }
               mavenCentral {
-                bundle { format = cn.taketoday.publishing.BundleFormat.%s }
+                bundle { format = infra.publishing.BundleFormat.%s }
                 credentials = providers.provider { throw new GradleException('Credentials must not be resolved for bundling') }
               }
               project(':library') {
@@ -678,7 +678,7 @@ class MavenCentralPublishingPluginIntegrationTests {
     write("settings.gradle", "rootProject.name = 'selective'; include 'library'");
     Files.createDirectories(directory.resolve("library"));
     write("build.gradle", """
-            plugins { id 'cn.taketoday.maven-central-publishing'; id 'java' }
+            plugins { id 'cn.infra-tech.maven-central-publishing'; id 'java' }
             group = 'example'
             version = '1.0'
             publishing {

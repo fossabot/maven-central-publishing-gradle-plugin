@@ -5,6 +5,16 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+当前试用版本为 `0.0.1-SNAPSHOT`。试用时，请在 `settings.gradle` 的 `pluginManagement.repositories` 中添加 [Maven Central Snapshots](https://central.sonatype.com/repository/maven-snapshots/)。
+
+### 变更
+
+- **不兼容**：Gradle 插件 ID 从 `cn.taketoday.maven-central-publishing` 改为 `cn.infra-tech.maven-central-publishing`。从 `1.0` 或 `1.0.1` 迁移时，请同时更新 `plugins` 块中的 ID 和版本；继续使用这两个版本时保留原 ID。
+- **不兼容**：插件实现工件的 Maven `groupId` 从 `cn.taketoday` 改为 `cn.infra-tech`。如果直接依赖实现工件，请更新 Maven 坐标。
+- **不兼容**：Java 包名从 `cn.taketoday.publishing` 改为 `infra.publishing`。如果构建脚本直接引用 `BundleFormat`、`PublishingType` 等插件类型，请更新导入或全限定类名。
+
 ## [1.0.1] - 2026-10-18
 
 ### 新增
@@ -42,5 +52,5 @@
 - 提供 `mavenCentral {}` DSL，用于配置 bundle、凭据、发布类型、超时和重试策略。
 - 支持 Gradle 配置缓存下的 bundle 创建与上传依赖图。
 
-[1.0.1]: https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/compare/v1.0...v1.0.1
-[1.0]: https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/releases/tag/v1.0
+[1.0.1]: https://github.com/today-tech/maven-central-publishing-gradle-plugin/compare/v1.0...v1.0.1
+[1.0]: https://github.com/today-tech/maven-central-publishing-gradle-plugin/releases/tag/v1.0

@@ -24,9 +24,9 @@ sourceSets.main.java.srcDir('../src/main/java')
 
 gradlePlugin {
   plugins {
-    publishingPlugin {
-      id = 'cn.taketoday.maven-central-publishing'
-      implementationClass = 'cn.taketoday.publishing.MavenCentralPublishingPlugin'
+    create("publishingPlugin") {
+      id = 'cn.infra-tech.maven-central-publishing'
+      implementationClass = 'infra.publishing.MavenCentralPublishingPlugin'
     }
   }
 }

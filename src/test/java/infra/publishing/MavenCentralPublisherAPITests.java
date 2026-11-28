@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.taketoday.publishing;
+package infra.publishing;
 
 import com.sun.net.httpserver.HttpServer;
 

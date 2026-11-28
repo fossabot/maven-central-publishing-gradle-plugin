@@ -14,23 +14,31 @@
  * limitations under the License.
  */
 
-package cn.taketoday.publishing;
+package infra.publishing;
 
 /**
- * Maven Central deployment publishing modes used by the Publisher API.
+ * Supported Maven Central bundle archive formats.
  *
  * @author <a href="https://github.com/TAKETODAY">海子 Yang</a>
  * @since 0.0.4
  */
-public enum PublishingType {
+public enum BundleFormat {
+  /**
+   * ZIP archive.
+   */
+  ZIP,
 
   /**
-   * Publish the deployment automatically after validation succeeds.
+   * GZIP-compressed TAR archive.
    */
-  AUTOMATIC,
+  TAR_GZ;
 
   /**
-   * Leave the validated deployment awaiting manual publication.
+   * Returns the default archive file name for this format.
+   *
+   * @return the default archive file name
    */
-  USER_MANAGED
+  public String getDefaultFileName() {
+    return this == ZIP ? "bundle.zip" : "bundle.tar.gz";
+  }
 }

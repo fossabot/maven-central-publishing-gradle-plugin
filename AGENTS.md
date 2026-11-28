@@ -4,12 +4,12 @@
 
 - 使用仓库自带的 Gradle Wrapper（Gradle 9.8.1），不要依赖系统 Gradle；源码目标为 Java 17。
 - 常用验证：`./gradlew check --no-daemon --console=plain`。CI 使用 `./gradlew -DCI=true --no-daemon --no-parallel check --scan`。
-- 运行单个测试类：`./gradlew test --tests cn.taketoday.publishing.MavenCentralPublisherAPITests --no-daemon --console=plain`；测试使用 JUnit Platform 和 AssertJ。
+- 运行单个测试类：`./gradlew test --tests infra.publishing.MavenCentralPublisherAPITests --no-daemon --console=plain`；测试使用 JUnit Platform 和 AssertJ。
 - `settings.gradle` 通过 `includeBuild('publishing-bootstrap')` 加载本地引导插件；引导构建从 `../src/main/java` 编译同一份主源码。修改插件主代码后，优先用根项目 Wrapper 验证，避免只验证引导子构建。
 
 ## 代码边界
 
-- 插件入口是 `cn.taketoday.publishing.MavenCentralPublishingPlugin`，插件 ID 为 `cn.taketoday.maven-central-publishing`。
+- 插件入口是 `infra.publishing.MavenCentralPublishingPlugin`，插件 ID 为 `cn.infra-tech.maven-central-publishing`。
 - `src/main/java` 实现发布插件、Maven Central 上传任务和 HTTP API；`src/test/java` 目前主要覆盖 Publisher API 的 HTTP 行为。
 - 插件先发布到本地 `build/maven-central-publishing/staging-repository`，再打包为 `build/maven-central-publishing/bundle.zip`，最终由 `uploadMavenCentralBundle` 上传；相关任务由 `publishToMavenCentral` 汇总。
 
@@ -65,7 +65,7 @@
 
 ### Issue tracker
 
-工单与规格使用 `TAKETODAY/maven-central-publishing-gradle-plugin` 的 GitHub Issues，通过 `gh` CLI 操作。详见 `docs/agents/issue-tracker.md`。
+工单与规格使用 `today-tech/maven-central-publishing-gradle-plugin` 的 GitHub Issues，通过 `gh` CLI 操作。详见 `docs/agents/issue-tracker.md`。
 
 ### Triage labels
 

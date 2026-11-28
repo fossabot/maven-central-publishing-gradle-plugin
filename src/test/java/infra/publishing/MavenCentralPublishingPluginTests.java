@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package cn.taketoday.publishing;
+package infra.publishing;
 
 import org.gradle.api.Project;
 import org.gradle.api.Task;
@@ -39,8 +39,8 @@ import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import static cn.taketoday.publishing.MavenCentralPublishingPlugin.PUBLISHING_DIRECTORY_NAME;
-import static cn.taketoday.publishing.MavenCentralPublishingPlugin.STAGING_REPOSITORY_DIRECTORY_NAME;
+import static infra.publishing.MavenCentralPublishingPlugin.PUBLISHING_DIRECTORY_NAME;
+import static infra.publishing.MavenCentralPublishingPlugin.STAGING_REPOSITORY_DIRECTORY_NAME;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class MavenCentralPublishingPluginTests {

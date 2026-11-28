@@ -13,9 +13,9 @@
 详细变更见 [CHANGELOG.md](./CHANGELOG.md)。
 
 ![Java17](https://img.shields.io/badge/JDK-17+-success.svg)
-[![Apache License 2.0](https://img.shields.io/github/license/TAKETODAY/maven-central-publishing-gradle-plugin?color=blue)](./LICENSE)
-[![Release](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml/badge.svg)](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml)
-[![CI](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml/badge.svg)](https://github.com/TAKETODAY/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml)
+[![Apache License 2.0](https://img.shields.io/github/license/today-tech/maven-central-publishing-gradle-plugin?color=blue)](./LICENSE)
+[![Release](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml/badge.svg)](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/release.yaml)
+[![CI](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml/badge.svg)](https://github.com/today-tech/maven-central-publishing-gradle-plugin/actions/workflows/ci.yaml)
 
 ## 快速开始
 
@@ -25,7 +25,7 @@
 
 ```groovy
 plugins {
-  id 'cn.taketoday.maven-central-publishing' version '<版本>'
+  id 'cn.infra-tech.maven-central-publishing' version '<版本>'
 }
 ```
 
@@ -123,8 +123,8 @@ mavenCentral {
 所有正式版本发布选项统一通过 `mavenCentral {}` 配置：
 
 ```groovy
-import cn.taketoday.publishing.BundleFormat
-import cn.taketoday.publishing.PublishingType
+import infra.publishing.BundleFormat
+import infra.publishing.PublishingType
 import java.time.Duration
 
 mavenCentral {
@@ -329,7 +329,7 @@ publish
 本项目借鉴了 [SgtSilvio/gradle-maven-central-publishing](https://github.com/SgtSilvio/gradle-maven-central-publishing)
 的发布流程与设计思路，并结合实际场景扩展了根项目聚合发布、SNAPSHOT 直接发布等能力。
 
-感谢 [JetBrains](https://www.jetbrains.com/?from=https://github.com/TAKETODAY/today-infrastructure)
+感谢 [JetBrains](https://www.jetbrains.com/?from=https://github.com/today-tech/today-infrastructure)
 提供免费的开源项目 IDE 授权。
 
 ## 开源协议
